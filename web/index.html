@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <script>
+            // Runtime config shell. Empty strings mean same origin: HTTP
+            // under /api, the live feed at /live. A deployment that splits
+            // them rewrites this block; the bundle never changes.
+            window.GLOBAL_ENV = {
+                API_ENDPOINT: '',
+                LIVE_ENDPOINT: '',
+            };
+        </script>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <meta name="color-scheme" content="dark" />
+        <meta name="theme-color" content="#141518" />
+        <meta name="description" content="Every Solana slot's account split, solved twice: by a SAT solver that starts cold and by one that keeps what it learned." />
+        <title>Incremental SAT</title>
+    </head>
+    <body>
+        <div id="root"></div>
+        <script type="module" src="/src/main.tsx"></script>
+    </body>
+</html>

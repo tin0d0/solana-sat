@@ -1,0 +1,168 @@
+@import 'tailwindcss';
+@import '@fontsource/geist/400.css';
+@import '@fontsource/geist/500.css';
+@import '@fontsource/geist/600.css';
+@import '@fontsource/geist-mono/400.css';
+@import '@fontsource/geist-mono/500.css';
+
+/* Instrument: graphite, hairlines, one green. The palette is closed on
+   purpose; Tailwind's default colors are removed so nothing off-system
+   can creep in. */
+@theme {
+    --breakpoint-*: initial;
+    --breakpoint-md: 861px;
+    --breakpoint-xl: 1181px;
+
+    --color-*: initial;
+    --color-bg: #141518;
+    --color-bg2: #17181c;
+    --color-raised: #1c1d21;
+    --color-line: #25272c;
+    --color-line2: #33363c;
+    --color-tx: #ededeb;
+    --color-tx2: #9c9ea4;
+    --color-tx3: #65686f;
+    --color-sig: #3ddc84;
+    --color-transparent: transparent;
+
+    --font-sans: 'Geist', ui-sans-serif, sans-serif;
+    --font-mono: 'Geist Mono', ui-monospace, monospace;
+
+    --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+/* Desktop layouts that also have the height to fill the first screen. */
+@custom-variant tall (@media (min-width: 861px) and (min-height: 760px));
+
+@layer base {
+    :root {
+        color-scheme: dark;
+    }
+    html {
+        background: var(--color-bg);
+    }
+    body {
+        background: var(--color-bg);
+        color: var(--color-tx);
+        font-family: var(--font-sans);
+        font-size: 14px;
+        line-height: 1.45;
+        -webkit-font-smoothing: antialiased;
+        overflow-x: hidden;
+        font-feature-settings: 'ss01';
+    }
+}
+
+/* Figure labels: small mono caps. */
+@utility eyebrow {
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-tx3);
+    font-weight: 400;
+}
+
+/* Mono figures always line up. */
+@utility figure {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+}
+
+@utility tag {
+    display: inline-flex;
+    align-items: center;
+    height: 18px;
+    padding: 0 6px;
+    border: 1px solid var(--color-line2);
+    border-radius: 3px;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--color-tx2);
+    white-space: nowrap;
+}
+
+/* Diagonal hatching for "gone" and "future" areas. */
+@utility hatch {
+    background: repeating-linear-gradient(
+        135deg,
+        transparent 0 5px,
+        rgba(255, 255, 255, 0.035) 5px 6px
+    );
+}
+
+@layer components {
+    .reveal {
+        opacity: 0;
+        transform: translateY(6px);
+        transition:
+            opacity 0.35s var(--ease-out),
+            transform 0.35s var(--ease-out);
+    }
+    .reveal.is-in {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+@keyframes pulse-ring {
+    0% {
+        box-shadow: 0 0 0 0 rgba(237, 237, 235, 0.45);
+    }
+    70% {
+        box-shadow: 0 0 0 6px rgba(237, 237, 235, 0);
+    }
+    100% {
+        box-shadow: 0 0 0 0 rgba(237, 237, 235, 0);
+    }
+}
+
+@keyframes flash-in {
+    0% {
+        opacity: 0.2;
+        transform: translateY(3px);
+    }
+    100% {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+@keyframes row-in {
+    0% {
+        height: 0;
+        opacity: 0;
+        background: rgba(237, 237, 235, 0.07);
+    }
+    60% {
+        opacity: 1;
+    }
+    100% {
+        height: 44px;
+        background: transparent;
+    }
+}
+
+@keyframes row-in-phone {
+    0% {
+        opacity: 0;
+        transform: translateY(-8px);
+        background: rgba(237, 237, 235, 0.07);
+    }
+    100% {
+        opacity: 1;
+        transform: none;
+        background: transparent;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        transition: none !important;
+        animation: none !important;
+    }
+}
